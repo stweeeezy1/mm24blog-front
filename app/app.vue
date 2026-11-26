@@ -1,50 +1,18 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui';
-
 const route = useRoute();
-
-const items = computed<NavigationMenuItem[]>(() => [
-  // {
-  //   label: 'Docs',
-  //   to: '/docs/getting-started',
-  //   active: route.path.startsWith('/docs/getting-started'),
-  // },
-  // {
-  //   label: 'Components',
-  //   to: '/docs/components',
-  //   active: route.path.startsWith('/docs/components')
-  // },
-  // {
-  //   label: 'Figma',
-  //   to: 'https://go.nuxt.com/figma-ui',
-  //   target: '_blank'
-  // },
-  // {
-  //   label: 'Releases',
-  //   to: 'https://github.com/nuxt/ui/releases',
-  //   target: '_blank'
-  // },
-]);
 </script>
+
 <template>
-   <ClientOnly>
-  <UApp>
-    <UHeader title="Blog">
-      <UNavigationMenu :items="items" />
-
-      <template #right>
-        <UColorModeButton />
-
-        <UTooltip text="Open on GitHub" :kbds="['meta', 'G']">
-          <UButton color="neutral" variant="ghost" to="https://github.com/nuxt/ui" target="_blank"
-            icon="i-simple-icons-github" aria-label="GitHub" />
-        </UTooltip>
-      </template>
-    </UHeader>
-    <NuxtRouteAnnouncer />
-    <UContainer>
+  <div>
+    <el-menu mode="horizontal" :router="true" :default-active="route.path">
+      <el-menu-item index="/">Avaleht</el-menu-item>
+      <el-menu-item index="/cats">Cats</el-menu-item>
+      <el-menu-item index="/kittens">Kittens</el-menu-item>
+      <el-menu-item index="/nuustik">Nuustik</el-menu-item>
+      <el-menu-item index="/cats/Mustu">Mustu</el-menu-item>
+    </el-menu>
+    <main style="padding: 1.5rem">
       <NuxtPage />
-    </UContainer>
-  </UApp>
-  </ClientOnly>
+    </main>
+  </div>
 </template>

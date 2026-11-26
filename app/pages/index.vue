@@ -1,52 +1,55 @@
 <script setup lang="ts">
-import type { BlogPostProps } from '@nuxt/ui';
+const posts = ref<any[]>([]);
+const total = ref(0);
+const perPage = ref(1);
+const currentPage = ref(1);
+const route = useRoute();
 
+try {
+  await getPosts(Number(route.query.page) || 1);
+} catch (e) {
+  console.error('API ei vasta', e);
+}
 
-const posts = ref<BlogPostProps[]>([]);
-let page = ref(0);
-let total = ref(0);
-let perPage = ref(0);
-let post: any;
-let route = useRoute();
-await getPosts(Number(route.query.page) || 1);
-
-async function getPosts(p: Number){
-  let data: any = await $fetch('http://localhost:8000/api/posts', {
-    query: {
-      page: p,
-    },
-    headers: {
-      accept: 'application/json',
-    }
+async function getPosts(p: number) {
+  const data: any = await $fetch('http://localhost:8000/api/posts', {
+    query: { page: p },
+    headers: { accept: 'application/json' },
   });
-  page.value = data.current_page;
   total.value = data.total;
   perPage.value = data.per_page;
-  posts.value = [];
-  for(post of data.data) {
-    posts.value.push({
-      title: post.title,
-      description: post.snippet,
-      image: post.images[0]?.path,
-      date: post.created_at,
-    });
-  }
+  currentPage.value = data.current_page;
+  posts.value = data.data.map((post: any) => ({
+    title: post.title,
+    description: post.snippet,
+    image: post.images[0]?.path,
+  }));
 }
-function to(page: number) {
-  return {
-    query: {
-      page
-    }
-  }
+
+function onPage(page: number) {
+  navigateTo({ query: { page } });
+  getPosts(page);
 }
 </script>
+
 <template>
-  <UPagination @update:page="getPosts" :to="to" v-model:page="page" :items-per-page="perPage" :total="total" show-edges :sibling-count="2" />
-  <UBlogPosts class="lg:grid-cols-4">
-    <UBlogPost
-      v-for="(post, index) in posts"
-      :key="index"
-      v-bind="post"
+  <div>
+    <h1>Avaleht</h1>
+    <el-pagination
+      :page-size="perPage"
+      :total="total"
+      :current-page="currentPage"
+      layout="prev, pager, next"
+      @current-change="onPage"
     />
-  </UBlogPosts>
+    <div
+      style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem"
+    >
+      <el-card v-for="(p, i) in posts" :key="i">
+        <img v-if="p.image" :src="p.image" style="width: 100%" />
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.description }}</p>
+      </el-card>
+    </div>
+  </div>
 </template>
