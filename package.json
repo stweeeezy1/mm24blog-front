@@ -11,8 +11,11 @@
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
-    "@nuxt/ui": "^4.13.0",
+    "@primeuix/themes": "^3.1.1",
+    "@primevue/nuxt-module": "^5.0.5",
     "nuxt": "^4.6.4",
+    "primeicons": "^8.0.2",
+    "primevue": "^5.0.5",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.45",
     "vue-router": "^5.4.0"

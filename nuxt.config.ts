@@ -1,8 +1,9 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+import Aura from '@primeuix/themes/aura'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   telemetry: false,
-  modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css'],
+  modules: ['@primevue/nuxt-module'],
 });
+
